@@ -29,6 +29,23 @@ section[id] { scroll-margin-top: 105px; }
   .action-link:hover svg { transform: translateX(3px); }
   .action-primary { @apply border border-slate-500 bg-slate-700 px-5 hover:bg-slate-600 hover:text-white; }
   .tech-tag { @apply inline-flex items-center rounded border border-slate-700/70 px-2.5 py-1 text-xs font-normal leading-5 text-slate-400; }
+  .orbit-marker {
+    transform: var(--orbit-position);
+    z-index: var(--orbit-depth);
+  }
+  .orbit-label {
+    width: var(--orbit-label-width);
+    height: var(--orbit-label-height);
+    transform: var(--orbit-label-position);
+  }
+  .orbit-marker-leader {
+    width: var(--orbit-leader-length, 0);
+    transform: rotate(var(--orbit-leader-angle, 0rad));
+  }
+  .orbit-annotation {
+    inset: var(--orbit-annotation-inset, auto 0.75rem 0.75rem);
+    width: var(--orbit-annotation-width, auto);
+  }
   .section-grid { position: relative; }
   .section-grid::before {
     content: ''; position: absolute; inset: 0; pointer-events: none;
