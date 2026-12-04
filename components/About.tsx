@@ -1,43 +1,44 @@
 import Image from 'next/image'
-import { ArrowRight } from 'lucide-react'
-import { WhatIDo } from './WhatIDo'
 
 export function About() {
   return (
-    <section className="section-grid bg-gradient-to-r from-slate-900 to-gray-800 text-white" id="about">
-      <div className="portfolio-container relative">
-        <div className="grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.55fr_1fr] lg:gap-20 lg:py-24">
-          <div className="min-w-0">
-            <p className="eyebrow mb-6">Juan Espinel · Analytics & Engineering</p>
-            <h1 className="max-w-3xl text-[2.65rem] font-medium leading-[1.08] tracking-[-0.045em] sm:text-6xl lg:text-[4.25rem]">
-              Engineering better ways to work with data.
+    <section id="about" aria-labelledby="about-heading">
+      <div className="portfolio-container">
+        <div className="hero-layout grid border-x border-slate-800 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+          <div className="section-inset flex flex-col justify-center bg-slate-950 py-12 sm:py-16 lg:py-20">
+            <p className="section-label mb-6 sm:mb-7">Juan Espinel</p>
+            <h1 id="about-heading" className="hero-title">
+              Engineering <br />
+              better ways to <br />
+              work with data.
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-              I bring a software engineering foundation to healthcare data at R1 RCM. Building tools to analyze billing, check data quality, and make complex information easier to explore.
+            <p className="mt-6 max-w-[34rem] text-base leading-7 text-slate-300 sm:mt-8 sm:text-lg sm:leading-8">
+              At R1 RCM, I build tools to analyze healthcare billing, check data quality, and make complex information easier to explore.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-              <a href="#projects" className="action-link action-primary">Explore my work <ArrowRight aria-hidden="true" /></a>
-              <a href="#contact" className="action-link">Get in touch <ArrowRight aria-hidden="true" /></a>
+            <div className="mt-8 flex flex-wrap gap-3 sm:mt-9">
+              <a href="#projects" className="button button-primary">Explore my work</a>
+              <a href="#contact" className="button button-outline">Get in touch</a>
             </div>
           </div>
-          <div className="surface-card overflow-hidden lg:ml-auto lg:w-full lg:max-w-sm">
-            <div className="flex items-center gap-5 p-6 sm:p-8 lg:flex-col lg:items-start">
-              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg sm:h-32 sm:w-32 lg:h-44 lg:w-44">
-                <Image src="/images/headshotsq.jpg" alt="Juan Espinel" fill priority sizes="(min-width: 1024px) 176px, (min-width: 640px) 128px, 96px" className="object-cover" />
+          <div className="hero-portrait section-inset flex items-center justify-center border-t border-slate-800 py-10 md:border-l md:border-t-0 lg:py-14">
+            <figure className="w-full max-w-[21.25rem] border border-slate-600 bg-slate-950">
+              <div className="relative aspect-[1.08] overflow-hidden bg-slate-800">
+                <Image
+                  src="/images/headshot.jpg"
+                  alt="Portrait of Juan Espinel"
+                  fill
+                  preload
+                  sizes="(min-width: 1024px) 340px, (min-width: 768px) 31vw, (min-width: 408px) 340px, calc(100vw - 68px)"
+                  className="object-cover object-[center_14%]"
+                />
               </div>
-              <div className="min-w-0">
-                <p className="text-xl font-medium tracking-tight sm:text-2xl">Juan Espinel</p>
-                <p className="mt-2 text-sm leading-6 text-slate-300">Healthcare Data Analytics<br />& Engineering</p>
-              </div>
-            </div>
-            <div className="flex items-center justify-between gap-4 border-t border-slate-700/70 px-6 py-5 sm:px-8">
-              <span className="inline-flex items-center gap-2 text-xs text-slate-400"><span className="h-1.5 w-1.5 rounded-full bg-gray-200" />Currently at</span>
-              <span className="text-sm font-semibold tracking-tight">R1 RCM</span>
-            </div>
+              <figcaption className="border-t border-slate-600 p-4 lg:px-5">
+                <span className="text-label block text-slate-400">Currently at R1 RCM</span>
+                <span className="mt-1.5 block text-sm font-medium leading-5 text-slate-200">Healthcare Data Analytics &amp; Engineering</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
-
-        <WhatIDo />
       </div>
     </section>
   )

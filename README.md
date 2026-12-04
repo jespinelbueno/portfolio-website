@@ -54,8 +54,8 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 The homepage uses the manually maintained LinkedIn snapshot in `data/timeline.ts`.
 Edit that file to update education, roles, month/year labels, and descriptions.
-The headline and skill cards are in `components/About.tsx`. Projects are separate
-in `components/Projects.tsx` and were not changed by the profile update.
+The headline is in `components/About.tsx`, skills are in `components/WhatIDo.tsx`,
+and projects are in `components/Projects.tsx`.
 
 The optional API adapter in `lib/linkedin.ts` is currently disconnected from the
 homepage. It requires LinkedIn Plus approval and server credentials from

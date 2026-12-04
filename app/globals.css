@@ -2,71 +2,141 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html { color-scheme: dark; }
 
-html { scroll-behavior: smooth; }
-body {
-  background: black;
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-black text-white;
+    font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #cbd5e1;
+    outline-offset: 3px;
+  }
+
+  section[id],
+  main[id] {
+    scroll-margin-top: 4.5rem;
+  }
+
+  ::selection {
+    background: #334155;
+    color: white;
+  }
 }
-section[id] { scroll-margin-top: 105px; }
-::selection { background: #334155; color: white; }
 
 @layer components {
-  .portfolio-container { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
-  .eyebrow { @apply text-sm font-medium tracking-normal text-gray-200; }
-  .section-title { @apply text-3xl font-medium leading-[1.2] tracking-[-0.035em] sm:text-4xl; }
-  .surface-card {
-    @apply rounded-lg border border-slate-700/70 bg-slate-900/60;
-    box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+  .portfolio-container {
+    width: min(calc(100% - 2rem), 80rem);
+    margin-inline: auto;
   }
-  .interactive-card {
-    @apply transition duration-200 hover:-translate-y-1 hover:border-slate-500 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900;
+
+  .section-inset { padding-inline: clamp(1rem, 3.25vw, 3.5rem); }
+  .section-space { padding-block: clamp(3.25rem, 6vw, 5.75rem); }
+  .section-band { @apply border-t border-slate-800; }
+  .section-band > .portfolio-container { @apply border-x border-slate-800; }
+
+  .site-header > .portfolio-container { min-height: 4.5rem; }
+
+  .text-label {
+    @apply text-xs font-semibold uppercase leading-5 tracking-wider;
   }
-  .action-link {
-    @apply inline-flex min-h-11 items-center justify-center gap-3 rounded-md text-sm font-semibold text-white transition-colors hover:text-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:ring-offset-4 focus-visible:ring-offset-slate-900;
+
+  .section-label {
+    @apply flex items-center gap-3 text-sm font-semibold uppercase tracking-wider text-slate-300;
   }
-  .action-link svg { @apply h-4 w-4 shrink-0 transition-transform duration-200; }
-  .action-link:hover svg { transform: translateX(3px); }
-  .action-primary { @apply border border-slate-500 bg-slate-700 px-5 hover:bg-slate-600 hover:text-white; }
-  .tech-tag { @apply inline-flex items-center rounded border border-slate-700/70 px-2.5 py-1 text-xs font-normal leading-5 text-slate-400; }
-  .orbit-marker {
-    transform: var(--orbit-position);
-    z-index: var(--orbit-depth);
+
+  .section-label::before {
+    content: '';
+    @apply h-px w-6 bg-slate-400;
   }
-  .orbit-label {
-    width: var(--orbit-label-width);
-    height: var(--orbit-label-height);
-    transform: var(--orbit-label-position);
+
+  .hero-title {
+    font-size: clamp(2.5rem, 6.1vw, 5.35rem);
+    font-weight: 600;
+    line-height: 0.99;
+    letter-spacing: -0.065em;
   }
-  .orbit-marker-leader {
-    width: var(--orbit-leader-length, 0);
-    transform: rotate(var(--orbit-leader-angle, 0rad));
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
   }
-  .orbit-annotation {
-    inset: var(--orbit-annotation-inset, auto 0.75rem 0.75rem);
-    width: var(--orbit-annotation-width, auto);
+
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center border px-4 py-2 text-sm font-semibold;
   }
-  .section-grid { position: relative; }
-  .section-grid::before {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    max-width: 1152px; margin-inline: auto;
-    border-inline: 1px solid rgb(100 116 139 / 12%);
+
+  .button-primary {
+    @apply border-slate-200 bg-slate-200 text-slate-950 hover:border-white hover:bg-white;
   }
+
+  .button-outline {
+    @apply border-slate-600 bg-transparent text-white hover:border-slate-400 hover:bg-slate-900;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-11 items-center text-sm font-semibold underline decoration-slate-500 underline-offset-[0.3em] hover:decoration-current;
+  }
+
+  .skip-link {
+    @apply fixed left-4 top-4 z-[60] -translate-y-24 bg-slate-200 px-4 py-3 font-semibold text-slate-950 focus:translate-y-0;
+  }
+
+  .hero-portrait,
+  .project-preview {
+    @apply bg-slate-900;
+  }
+
+  .hero-portrait figure {
+    box-shadow: 0.6rem 0.6rem 0 #020617;
+  }
+
+  .tile-grid {
+    gap: 1px;
+    padding: 1px;
+    @apply bg-slate-800;
+  }
+
+  .tech-tag {
+    @apply border border-slate-700 px-2 py-0.5 text-[0.8125rem] leading-5 text-slate-300;
+  }
+
+  .career-summary::marker { color: #93c5fd; }
+
+  .surface-card { @apply border border-slate-700 bg-slate-900; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  .interactive-card:hover, .action-link:hover svg { transform: none; }
+@media (min-width: 640px) {
+  .portfolio-container { width: min(calc(100% - 4rem), 80rem); }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+@media (max-width: 767px) {
+  .hero-title { font-size: clamp(2.35rem, 9.8vw, 3.85rem); }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 
+  .career-entry { animation: career-reveal 220ms ease-out both; }
+
+  .career-growth-line { animation: career-line-appear 420ms ease-out both; }
+}
+
+@keyframes career-reveal {
+  from { opacity: 0; transform: translateY(0.35rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes career-line-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.nav-dialog[data-state] { animation: none; }
 
 @layer base {
   :root {
@@ -121,16 +191,5 @@ section[id] { scroll-margin-top: 105px; }
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-  }
-}
-
-
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
   }
 }
